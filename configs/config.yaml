@@ -1,0 +1,28 @@
+data:
+  data_path: "./dataset" # 原始数据路径
+  target_length: 1024512 # 数据集截断值
+  window_size: 1024 # 样本长度
+  overlap_ratio: 0.5  # 样本重叠率
+  npzfile_save_path_name: "./split_dataset.npz" # npz 文件保存路径-名称
+  npzfile_open_path_name: "./data/split_dataset.npz" # npz 文件读取路径-名称
+  random_seed: 42 # 随机种子
+  split_ratios: [0.7, 0.2, 0.1] # 数据集划分比例
+
+model:
+  name: "MSCNNBiGRUModel" # 模型名称
+  time_input: 64 # bigru 输入数据的维度;把数据进行了堆叠 把一个1024*8 的矩阵 进行 划分堆叠成形状为 128 * 64， 就使输入序列的长度降下来了
+  hidden_layer_sizes: [32, 64] # BiGRU 层数和维度数
+  input_channels:   8  # mscnn 输入维度
+  num_classes: 5 # 分类数
+
+training:
+  batch_size: 64 # 训练批次
+  num_workers: 0 # 数据加载并行线程数
+  shuffle: False
+  drop_last: False
+  epochs: 50  # 训练总轮次
+  learning_rate: 0.0003 # 学习率
+  best_model_path: "./checkpoints"  # 权重文件保存路径
+  predicted_folder_path: "./results/"  # 测试集预测结果保存路径
+
+
